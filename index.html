@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sofia Jaime</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sofia Jaime, mixed-methods researcher and PhD candidate at UC Irvine, based in San Francisco.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sofiajaime.com/">
+<meta property="og:title" content="Sofia Jaime · Mixed-methods researcher">
+<meta property="og:description" content="Surveys, experiments, focus groups and interviews on how people decide, identify and experience technology.">
+<meta property="og:image" content="https://www.sofiajaime.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: enterprise-product polish on a deep ink canvas, large tight sans headlines, hairline structure, one product-style panel in the hero; a left label rail on wide screens. */
+:root{
+  --bg:#0B0D12;
+  --surface:#12151C;
+  --raise:#181C25;
+  --ink:#EDEFF4;
+  --muted:#9AA0AD;
+  --line:#242834;
+  --accent:#8EA0FF;
+  --accent-soft:#1B2140;
+  --sans:"Geist", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono:"Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.05}
+h2{font-size:clamp(2rem,4.2vw,3rem)}
+h3{font-size:1.15rem;letter-spacing:-.015em;line-height:1.3}
+p{margin:0}
+.label{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:color-mix(in srgb, var(--bg) 85%, transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-weight:600;font-size:1rem;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.mono-mark{width:22px;height:22px;border-radius:6px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:.72rem;font-weight:700;letter-spacing:0}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;align-items:center}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.92rem}
+nav ul a:hover{color:var(--ink)}
+nav ul a.pillbtn{color:var(--bg);background:var(--ink);padding:8px 14px;border-radius:999px;font-weight:500}
+@media (max-width:760px){nav ul li:not(.keep){display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto 40%;height:620px;background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);pointer-events:none}
+.hero .wrap{position:relative;padding-block:96px 88px;display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.86rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;background:var(--bg)}
+.eyebrow b{white-space:nowrap;font-weight:500;color:var(--ink);background:var(--accent-soft);border-radius:999px;padding:2px 9px;font-size:.78rem}
+.hero h1{font-size:clamp(2.8rem,6.2vw,4.9rem);margin-top:26px;letter-spacing:-.05em;line-height:.98}
+.hero h1 span{color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:33em;margin-top:26px;line-height:1.55}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:500;text-decoration:none;font-size:.95rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:background .15s, border-color .15s}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.88}
+
+/* product panel */
+.panel{background:var(--raise);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 0 var(--line), 0 40px 80px -30px rgba(0,0,0,.6);overflow:hidden}
+.panel-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.panel-body{padding:22px 22px 24px;display:grid;gap:18px}
+.row{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline;font-size:.93rem}
+.row .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.8rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.bars{display:grid;gap:10px;margin-top:2px}
+.bar{display:grid;grid-template-columns:96px 1fr 52px;gap:14px;align-items:center;font-size:.85rem}
+.bar .k{color:var(--muted)}
+.track{height:10px;border-radius:999px;background:var(--surface);overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:999px;background:var(--muted);width:var(--w)}
+.fill.hi{background:var(--accent)}
+@media (prefers-reduced-motion: no-preference){.fill{animation:grow 1.1s cubic-bezier(.2,.7,.2,1) .3s both}}
+@keyframes grow{from{width:12%}to{width:var(--w)}}
+.bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.panel-foot{border-top:1px solid var(--line);padding:12px 22px;font-size:.82rem;color:var(--muted)}
+
+/* logos strip */
+.orgs{border-bottom:1px solid var(--line)}
+.orgs .wrap{padding-block:26px;display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap}
+.orgs .label{flex:none}
+.orgs ul{display:flex;flex-wrap:wrap;gap:12px 36px;list-style:none;padding:0;margin:0}
+.orgs li{font-weight:600;letter-spacing:-.02em;color:var(--muted);font-size:1.02rem}
+
+/* sections */
+section.block{padding-block:112px 0}
+.head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:48px}
+.head p{color:var(--muted);font-size:1.08rem;max-width:38em;margin-top:16px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stat{padding:28px 26px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:2.6rem;font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--muted);font-size:.9rem;margin-top:10px;line-height:1.4}
+
+/* methods */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.card h3{margin-top:14px}
+.card p{color:var(--muted);margin-top:8px;font-size:.95rem}
+.card ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:.93rem}
+.card li{padding-top:8px;border-top:1px solid var(--line)}
+
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.case{padding:30px;border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.case.wide{grid-column:span 2}
+.case-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.case h3{font-size:1.4rem;letter-spacing:-.03em}
+.case dl{display:grid;gap:12px;margin:4px 0 0}
+.case dt{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.case dd{margin:2px 0 0;font-size:.96rem}
+.result{margin-top:auto;padding:14px 16px;border-radius:12px;background:var(--accent-soft);font-size:.93rem}
+.result strong{font-weight:600}
+
+/* lists */
+.list{border-top:1px solid var(--line)}
+.li{display:grid;grid-template-columns:220px 1fr auto;gap:40px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.li .when{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.li h3{font-size:1.06rem}
+.li .sub{color:var(--muted);font-size:.93rem;margin-top:3px}
+.li .d{margin-top:8px;font-size:.95rem}
+.li .where{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.badge{display:inline-block;margin-top:10px;font-size:.76rem;font-weight:500;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.badge.acc{background:var(--accent-soft);border-color:transparent;color:var(--ink)}
+
+/* teaching */
+.teach{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.venues{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+
+/* contact */
+.contact{margin-top:120px;border-top:1px solid var(--line);background:var(--surface)}
+.contact .wrap{padding-block:96px;display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:end}
+.contact h2{font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.045em}
+.contact p{color:var(--muted);margin-top:18px;max-width:30em;font-size:1.06rem}
+.links{display:grid;gap:10px}
+.lnk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-decoration:none;font-weight:500;min-width:0}
+a.lnk:hover{border-color:var(--muted)}
+.lnk span{overflow-wrap:anywhere}
+.lnk button{flex:none;font:500 .82rem var(--sans);height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:48px;padding-block:64px 56px}
+  .head{grid-template-columns:1fr;gap:12px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-left:none;border-top:1px solid var(--line)}
+  .stat:nth-child(even){border-left:1px solid var(--line)}
+  .stat:nth-child(-n+2){border-top:none}
+  .grid3,.cases,.teach{grid-template-columns:1fr}
+  .case.wide{grid-column:auto}
+  .li{grid-template-columns:1fr;gap:6px}
+  .contact .wrap{grid-template-columns:1fr;padding-block:72px}
+  section.block{padding-block:80px 0}
+}
+@media (max-width:420px){.row,.bar{grid-template-columns:80px 1fr}.bar b{grid-column:2;text-align:left}.case,.card{padding:22px}}
+
+.ptitle{font-weight:600;font-size:1.05rem;letter-spacing:-.02em}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.checks li{display:flex;gap:12px;align-items:center;padding:11px 4px;border-top:1px solid var(--line);font-size:.95rem}
+.checks li:first-child{border-top:none}
+.ck{flex:none;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);display:grid;place-items:center}
+.ck svg{width:12px;height:12px;stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.panel-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.result .label{display:block;margin-bottom:4px}
+.result{background:var(--accent-soft)}
+.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.edu .card{padding:22px 24px}
+.edu .card h3{margin-top:0}
+.sub{color:var(--muted);font-size:.93rem;margin-top:3px}
+.li{grid-template-columns:220px 1fr}
+.card{background:var(--surface)}
+.case{background:var(--surface)}
+@media (max-width:900px){.edu{grid-template-columns:1fr}.li{grid-template-columns:1fr}}
+/* portrait */
+.visual{position:relative;padding:0}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.visual .panel{position:absolute;left:0;bottom:0;width:min(290px,78%)}
+.visual .panel-body{padding:8px 16px 10px;gap:0}
+.visual .panel-top{padding:10px 16px}
+.visual .checks li{padding:7px 0;font-size:.85rem}
+.visual .ptitle{font-size:.95rem}
+a.inline{color:var(--accent);text-decoration:none;font-weight:500}
+a.inline:hover{text-decoration:underline}
+h3 a{text-decoration:none}h3 a:hover{color:var(--accent)}
+.ext{font-size:.8em;color:var(--muted);margin-left:4px}
+.news{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.news a{display:block;text-decoration:none}
+.news a:hover{border-color:var(--muted)}
+.news h3{margin-top:10px}
+@media (max-width:900px){.visual{padding:0}.visual .panel{position:static;width:auto;margin-top:16px}.portrait{max-width:420px}.news{grid-template-columns:1fr}}
+/* data viz */
+.viz{--s1:#3987e5;--s2:#d95926;--s3:#199e70}
+.vizgrid{display:grid;gap:16px}
+.chart{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface);min-width:0}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.chart-head h3{font-size:1.3rem;letter-spacing:-.025em}
+.chart-head p{color:var(--muted);font-size:.93rem;margin-top:6px;max-width:46em}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sw.hollow{background:transparent;border:2px solid var(--muted)}
+.note{font-size:.8rem;color:var(--muted);margin-top:18px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.two > div{min-width:0}
+.panel-t{font-weight:600;font-size:.93rem;margin-bottom:8px}
+.two svg{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}
+svg text{fill:var(--muted);font-family:var(--sans);font-size:12px}
+svg .lab{fill:var(--ink);font-size:12.5px;font-weight:500}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .hit{fill:transparent;cursor:default}
+/* dot rows */
+.fr{display:grid;gap:4px}
+.fr-row,.fr-ax{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.fr-row{height:44px;border-radius:8px}
+.fr-name{font-size:.9rem;text-align:right}
+.fr-track{position:relative;height:100%}
+.fr-grid{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.fr-chance{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed color-mix(in srgb,var(--muted) 70%,transparent)}
+.fr-range{position:absolute;top:50%;height:2px;background:color-mix(in srgb,var(--s2) 45%,transparent);transform:translateY(-50%)}
+.fr-dot{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--surface);cursor:default}
+.fr-dot.o{background:var(--s1);width:13px;height:13px}
+.fr-dot.m{background:var(--s2)}
+.fr-dot:hover{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+.fr-gap{position:absolute;top:50%;transform:translate(10px,-50%);font-size:.78rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fr-ax{height:22px;margin-top:6px}
+.fr-ticks{position:relative;height:100%}
+.fr-ticks span{position:absolute;transform:translateX(-50%);font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+/* tooltip */
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.82rem;line-height:1.45;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);max-width:280px;opacity:0;transition:opacity .1s}
+.tip.on{opacity:1}
+.tip b{display:block;margin-bottom:2px}
+.tip .r{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+.tip .r span{color:var(--muted)}
+@media (max-width:760px){
+  .chart{padding:20px 16px}
+  .two{grid-template-columns:1fr;gap:28px}
+  .fr-row,.fr-ax{grid-template-columns:84px 1fr;gap:10px}
+  .fr-name{font-size:.8rem}
+  .fr-gap{display:none}
+  .fr-ticks span:nth-child(even){display:none}
+  svg text{font-size:16px}
+  svg .lab{font-size:16px}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mono-mark" aria-hidden="true">SJ</span>Sofia Jaime</a>
+    <ul>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#work">Selected work</a></li>
+      <li><a href="#data">Data viz</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li class="keep"><a class="pillbtn" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><b>Open to work</b>UX Research internships · Summer 2027</span>
+      <h1>I study how people decide, identify and <span>experience technology.</span></h1>
+      <p class="lede">Mixed-methods researcher and PhD candidate in Sociology at UC Irvine, based in San Francisco. Over five years I have designed surveys and randomized experiments, run focus groups and interviews, and turned the findings into decisions for clients, policy partners and research teams in the US, Europe and Latin America.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See selected work</a>
+        <a class="btn" href="Sofia_Jaime_CV.pdf" target="_blank" rel="noopener">Download CV <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+
+    <div class="visual">
+      <img class="portrait" src="sofia-jaime.jpg" alt="Portrait of Sofia Jaime" width="880" height="1100">
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="block" aria-label="Key figures">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>5+</b><span>years running end-to-end research studies</span></div>
+      <div class="stat"><b>10,000+</b><span>participants recruited through Meta ads</span></div>
+      <div class="stat"><b>3</b><span>regions of fieldwork: US, Europe, Latin America</span></div>
+      <div class="stat"><b>25+</b><span>international conference presentations</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block viz" id="data">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Data visualization</span>
+      <div>
+        <h2>Turning analysis into something a team can read in seconds.</h2>
+        <p>Charts from my own research, redrawn for the web. Hover over any point to see the exact numbers.</p>
+      </div>
+    </div>
+    <div class="vizgrid">
+
+      <figure class="chart" id="w">
+        <div class="chart-head">
+          <div>
+            <span class="label">Sole-authored · 12 national surveys · 2005 to 2023</span>
+            <h3 style="margin-top:8px">Argentina's "white nation" is shrinking, but not for everyone equally</h3>
+            <p>Fewer Argentines identify as white than two decades ago. The change is concentrated among people with medium skin tones: their boundary moved, while darker-skinned respondents stayed outside it throughout.</p>
+          </div>
+        </div>
+        <div class="two">
+          <div>
+            <p class="panel-t">Share identifying as white, by survey</p>
+            <div class="legend" aria-hidden="true"><span><i class="sw" style="background:var(--s1)"></i>LAPOP series</span><span><i class="sw hollow" style="border-color:var(--muted)"></i>Other national surveys</span></div>
+            <svg id="w1" viewBox="0 0 440 280" role="img" aria-label="Line chart: share identifying as white falls from 73.4 percent in 2010 to 50.5 percent in 2023 in the LAPOP series"></svg>
+          </div>
+          <div>
+            <p class="panel-t">Share identifying as white, by interviewer-rated skin tone</p>
+            <div class="legend" aria-hidden="true"><span><i class="sw" style="background:var(--s1)"></i>Light</span><span><i class="sw" style="background:var(--s2)"></i>Medium</span><span><i class="sw" style="background:var(--s3)"></i>Dark</span></div>
+            <svg id="w2" viewBox="0 0 440 280" role="img" aria-label="Slope chart: light 81.4 to 63.8 percent, medium 63.3 to 23.3 percent, dark 37.3 to 17.5 percent, 2010 to 2023"></svg>
+          </div>
+        </div>
+        <p class="note">Left: CEDOP 2005, EDSA 2007 and 2017, and eight LAPOP AmericasBarometer waves, unweighted. Right: LAPOP 2010 and 2023, PERLA skin-tone scale (light 1 to 3, medium 4 to 5, dark 6 to 11); the dark group is small (n = 59 and 57). From "How White is the White Nation?", under review at the American Journal of Sociology.</p>
+      </figure>
+
+      <figure class="chart" id="f">
+        <div class="chart-head">
+          <div>
+            <span class="label">Published · ACM FAccT 2024 · German survey data</span>
+            <h3 style="margin-top:8px">The same model looks more or less fair depending on how you define ethnicity</h3>
+            <p>Balanced accuracy of four prediction models for the whole population and for ethnic minority groups defined five different ways. Every model performs worse for minorities, and how much worse depends on the definition.</p>
+          </div>
+          <div class="legend" aria-hidden="true"><span><i class="sw" style="background:var(--s1)"></i>Whole population</span><span><i class="sw" style="background:var(--s2)"></i>Minority group, by definition</span></div>
+        </div>
+        <div class="fr" id="fr" role="img" aria-label="Dot plot of balanced accuracy by model and ethnic classification"></div>
+        <p class="note">Averages over 10 model runs. Definitions: direct migration background, direct or indirect migration background, nationality, first or second citizenship, migration sample. 0.5 means no better than chance. Jaime and Kern (2024), Table 2.</p>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<section class="block" id="methods">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Toolkit</span>
+      <div>
+        <h2>The right method for the question.</h2>
+        <p>I start from what a team needs to decide, then pick the method. Most of my projects combine qualitative and quantitative work.</p>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card"><span class="label">Qualitative</span><h3>Understand why</h3>
+        <ul><li>Focus groups and in-depth interviews</li><li>Field research with local survey teams</li><li>Qualitative coding and synthesis</li></ul></div>
+      <div class="card"><span class="label">Experimental</span><h3>Test what works</h3>
+        <ul><li>Randomized survey experiments (split-ballot)</li><li>Laboratory experiments</li><li>Question wording and format tests</li></ul></div>
+      <div class="card"><span class="label">Quantitative</span><h3>Measure how much</h3>
+        <ul><li>Questionnaire design and online surveys</li><li>Engagement and conversion analysis</li><li>Scale validation (CFA, EFA, SEM), regression, ML</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Selected work</span>
+      <div>
+        <h2>Research that informed real decisions.</h2>
+        <p>Five projects across technology, measurement and product research.</p>
+      </div>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <div class="case-top"><span class="label">LMU Munich · 2023</span><span class="badge">Privacy · Ads</span></div>
+        <h3>How people feel about targeted advertising</h3>
+        <dl>
+          <div><dt>Question</dt><dd>What privacy norms shape people's attitudes toward targeted ads?</dd></div>
+          <div><dt>Method</dt><dd>Designed and fielded social media surveys through Meta ads and Qualtrics, reaching more than 10,000 participants.</dd></div>
+        </dl>
+        <p class="result"><span class="label">Outcome</span> Presented at the American Association for Public Opinion Research (AAPOR) 2023. <a class="inline" href="https://aapor.confex.com/aapor/2023/meetingapp.cgi/Paper/1851" target="_blank" rel="noopener">See the abstract ↗</a></p>
+      </article>
+      <article class="case">
+        <div class="case-top"><span class="label">LMU Munich · 2024</span><span class="badge">Fairness · ML</span></div>
+        <h3>Ethnic categories in algorithmic fairness</h3>
+        <dl>
+          <div><dt>Question</dt><dd>How does the way we classify ethnicity change whether a machine learning system looks fair?</dd></div>
+          <div><dt>Method</dt><dd>Compared ethnic classifications and fairness measures in applied decision-making systems.</dd></div>
+        </dl>
+        <p class="result"><span class="label">Outcome</span> Published at ACM FAccT 2024; presented at the European Workshop on Algorithmic Fairness. <a class="inline" href="https://doi.org/10.1145/3630106.3658902" target="_blank" rel="noopener">Read the paper ↗</a></p>
+      </article>
+      <article class="case wide">
+        <div class="case-top"><span class="label">UC Irvine · 2025 to present</span><span class="badge">Experiment · Fieldwork</span></div>
+        <h3>Same question, four versions</h3>
+        <dl>
+          <div><dt>Question</dt><dd>Does the wording of a race and ethnicity question change how people describe themselves?</dd></div>
+          <div><dt>Method</dt><dd>Co-designed a randomized split-ballot experiment with four question versions, fielded in the 2026 AmericasBarometer. Leading focus groups and interviews with field teams in Colombia, Ecuador and Costa Rica.</dd></div>
+        </dl>
+        <p class="result"><span class="label">Outcome</span> Manuscript in preparation for <i>Nature</i>, with E. Telles, M. Abascal and R. Lowe.</p>
+      </article>
+      <article class="case">
+        <div class="case-top"><span class="label">Youniversal · 2024</span><span class="badge">Product · Engagement</span></div>
+        <h3>A learning platform for women entrepreneurs</h3>
+        <dl>
+          <div><dt>Question</dt><dd>Who completes Pro Mujer's digital learning programs, and how is conversion changing?</dd></div>
+          <div><dt>Method</dt><dd>Analyzed engagement data from more than 80,000 enrollments and compared enrollment-to-graduation conversion across programs.</dd></div>
+        </dl>
+        <p class="result"><span class="label">Outcome</span> Conversion nearly doubled year over year, from 6.8% to 13.2%. The graduate profiles fed the client's 2024 impact report.</p>
+      </article>
+      <article class="case">
+        <div class="case-top"><span class="label">Youniversal · 2024</span><span class="badge">Survey · Client</span></div>
+        <h3>Workplace inclusion in Argentina</h3>
+        <dl>
+          <div><dt>Question</dt><dd>How do executives and employees experience inclusion at work?</dd></div>
+          <div><dt>Method</dt><dd>Designed two online questionnaires and analyzed 251 responses (168 executives, 83 employees), weighting the sample and testing subgroup differences.</dd></div>
+        </dl>
+        <p class="result"><span class="label">Outcome</span> The client, JAE3, used the report as evidence to design workplace inclusion policies. <a class="inline" href="https://www.jae3.org/pdf/ps_jae3_antisemitismo_youniversal-x-jae3_010824_final.pdf" target="_blank" rel="noopener">Read the report, in Spanish ↗</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Experience</span>
+      <div><h2>Industry and research roles.</h2></div>
+    </div>
+    <div class="list">
+      <div class="li"><span class="when">2024 – Present</span><div><h3>Market and User Researcher</h3><p class="sub">Youniversal · remote</p><p class="d">Survey design and engagement analysis for clients in Latin America.</p></div></div>
+      <div class="li"><span class="when">2024 – Present</span><div><h3>Graduate Student Researcher</h3><p class="sub">UC Irvine · Race and ethnicity measurement; undergraduate career outcomes</p><p class="d">Split-ballot experiments, focus groups, and analysis of about 100,000 student survey records. Mentored 10+ undergraduate researchers.</p></div></div>
+      <div class="li"><span class="when">2022 – 2023</span><div><h3>Scientific Researcher, full-time</h3><p class="sub">LMU Munich · Statistics and Data Science in Social Sciences</p><p class="d">Led 3 end-to-end projects on privacy and fair automated decision-making; taught a graduate methods course.</p></div></div>
+      <div class="li"><span class="when">2022</span><div><h3>Scientific Researcher and Statistics Team Lead, full-time</h3><p class="sub">European Social Survey · Pompeu Fabra University</p><p class="d">Evaluated the measurement quality of survey questions used across Europe.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="teaching">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Teaching and speaking</span>
+      <div>
+        <h2>Explaining complex ideas to many audiences.</h2>
+        <p>I have taught for more than a decade in Argentina, Spain, Germany and the US, in English and Spanish, from children in vulnerable communities to graduate students.</p>
+      </div>
+    </div>
+    <div class="teach">
+      <div class="card">
+        <span class="label">Teaching</span>
+        <ul>
+          <li><b>Lecturer</b>, graduate methods course, MSc in Statistics and Data Science · LMU Munich</li>
+          <li><b>Teaching Assistant</b>, Ethnic and Immigrant World · UC Irvine</li>
+          <li><b>Teaching Assistant</b>, research methods in R and social stratification, in English and Spanish · Universidad Carlos III de Madrid</li>
+          <li><b>Instructor</b>, graduate course on the social structure of Argentina · Tres de Febrero and Formosa National Universities</li>
+          <li><b>English Teacher</b> for seven years, designing curricula and preparing students for Cambridge exams · Buenos Aires</li>
+          <li><b>Volunteer Instructor</b> for children in vulnerable communities (TECHO) and student aid projects (AIESEC)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="label">Speaking and community</span>
+        <ul>
+          <li><b>25+ presentations</b> at international conferences across the Americas and Europe</li>
+          <li><b>Tutorial organizer and lead</b> on <a class="inline" href="https://sites.google.com/view/ethics-cpsiot/" target="_blank" rel="noopener">fair and inclusive AI</a>, CPS-IoT Week 2025; secured $3,000 in funding</li>
+          <li><b>Organizer</b>, <a class="inline" href="https://sites.google.com/view/wids-munich/past-events/WiDS-2023" target="_blank" rel="noopener">Women in Data Science Munich 2023</a>, 80+ attendees</li>
+          <li><b>Reviewer</b>, <a class="inline" href="https://www.afciworkshop.org/afme2024" target="_blank" rel="noopener">Workshop on Algorithmic Fairness</a>, NeurIPS 2024</li>
+        </ul>
+        <div class="venues"><span class="chip">ASA</span><span class="chip">PAA</span><span class="chip">AAPOR</span><span class="chip">EWAF</span><span class="chip">ISA RC28</span><span class="chip">ECSR</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="publications">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Publications</span>
+      <div><h2>Selected publications.</h2></div>
+    </div>
+    <div class="list">
+      <div class="li"><span class="when">FAccT 2024</span><div><h3><a href="https://doi.org/10.1145/3630106.3658902" target="_blank" rel="noopener">Ethnic Classifications in Algorithmic Fairness: Concepts, Measures and Implications in Practice<span class="ext" aria-hidden="true">↗</span></a></h3><p class="sub">Jaime, S. &amp; Kern, C. · Proceedings of ACM FAccT '24</p></div></div>
+      <div class="li"><span class="when">2025</span><div><h3><a href="https://doi.org/10.1007/s11205-025-03582-1" target="_blank" rel="noopener">A Socio-Economic Index for Occupational Stratification in Argentina<span class="ext" aria-hidden="true">↗</span></a></h3><p class="sub">Jaime, S. &amp; Ganzeboom, H.B.G. · Social Indicators Research</p></div></div>
+      <div class="li"><span class="when">Book · 2022</span><div><h3><a href="https://nsacco.github.io/clases-arg/" target="_blank" rel="noopener">Cocina para el Análisis de las Clases Sociales en Argentina<span class="ext" aria-hidden="true">↗</span></a></h3><p class="sub">Sacco, N., Rodríguez de la Fuente, J. &amp; Jaime, S. · Book in Spanish on how to analyze social class in Argentina</p><span class="badge acc">Digital edition · forthcoming in print from Eudeba</span></div></div>
+      <div class="li"><span class="when">Under review</span><div><h3>How White is the White Nation? The Moving Boundary and Fixed Floor of Whiteness in Argentina</h3><p class="sub">Jaime, S. · American Journal of Sociology</p><span class="badge acc">Best Empirical Paper Award, UC Irvine 2026</span></div></div>
+      <div class="li"><span class="when">Under review</span><div><h3>Institutional Engagement and the Reproduction of Inequality: How Clubs and Career Services Shape Career Self-Efficacy in College</h3><p class="sub">Jaime, S., Melamed, S., Valencia-López, E.E., Mcdossi, O. &amp; Arum, R. · Social Science Research</p></div></div>
+      <div class="li"><span class="when">In preparation</span><div><h3>Who Is Black in the Americas? The Effect of Race and Ethnicity Question Formats</h3><p class="sub">Telles, E., Jaime, S., Abascal, M. &amp; Lowe, R. · for submission to Nature</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="news">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">In the news</span>
+      <div><h2>Featured by UC Irvine.</h2></div>
+    </div>
+    <div class="news">
+      <a class="card" href="https://www.socsci.uci.edu/newsevents/news/2026/2026-07-30-sofia-jaime-global-pathway-to-change.php" target="_blank" rel="noopener"><span class="label">UC Irvine Social Sciences · July 2026</span><h3>A Global Pathway to Change <span class="ext" aria-hidden="true">↗</span></h3></a>
+      <a class="card" href="https://www.socsci.uci.edu/newsevents/news/2024/2024-11-21-sofia-jaime-research-on-inequality-and-migration.php" target="_blank" rel="noopener"><span class="label">UC Irvine Social Sciences · November 2024</span><h3>The Impact of Migration <span class="ext" aria-hidden="true">↗</span></h3><p class="sub">Interview by Jill Kato</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="education">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Education</span>
+      <div><h2>Education.</h2></div>
+    </div>
+    <div class="edu">
+      <div class="card"><h3>PhD, Sociology</h3><p class="sub">UC Irvine · expected December 2027</p></div>
+      <div class="card"><h3>MA, Demographic and Social Analysis</h3><p class="sub">UC Irvine · 2026</p></div>
+      <div class="card"><h3>MA, Social Sciences</h3><p class="sub">Universidad Carlos III de Madrid and Juan March Institute · 2022</p></div>
+      <div class="card"><h3>MA, International Development Cooperation</h3><p class="sub">Comillas Pontifical University, Madrid · 2020</p></div>
+      <div class="card"><h3>BA, Sociology, Cum Laude</h3><p class="sub">University of Buenos Aires · 2019</p></div>
+      <div class="card"><h3>Exchange Program, Sociology</h3><p class="sub">Ludwig Maximilian University of Munich, Germany · 2018</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <span class="label">Contact</span>
+      <h2 style="margin-top:16px">Let's talk about your users.</h2>
+      <p>I'm looking for a UX Research internship for summer 2027. I'm happy to share my CV or talk through any of these projects.</p>
+    </div>
+    <div class="links">
+      <div class="lnk"><span id="email">sofiajaime.94@gmail.com</span><button type="button" id="copy">Copy</button></div>
+      <a class="lnk" href="https://www.linkedin.com/in/sofia-jaime-moschin/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="lnk" href="Sofia_Jaime_CV.pdf" target="_blank" rel="noopener">CV (PDF) <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Sofia Jaime</span><span>San Francisco, California</span></div></footer>
+
+<script>
+document.getElementById('copy').addEventListener('click', function(){
+  var b = this, el = document.getElementById('email');
+  function select(){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; }
+  try { navigator.clipboard.writeText(el.textContent).then(function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1600); }, select); } catch(e){ select(); }
+});
+</script>
+<script>
+(function(){
+  var tip=document.createElement('div');tip.className='tip';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
+  function move(e){var x=e.clientX+14,y=e.clientY+14,w=tip.offsetWidth,h=tip.offsetHeight;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px'}
+  function bind(el,html){el.addEventListener('mouseenter',function(e){tip.innerHTML=html;tip.classList.add('on');move(e)});el.addEventListener('mousemove',move);el.addEventListener('mouseleave',function(){tip.classList.remove('on')})}
+  var NS='http://www.w3.org/2000/svg';
+  function el(svg,tag,attrs,txt){var n=document.createElementNS(NS,tag);for(var k in attrs)n.setAttribute(k,attrs[k]);if(txt!=null)n.textContent=txt;svg.appendChild(n);return n}
+  var css=getComputedStyle(document.querySelector('.viz')),C1=css.getPropertyValue('--s1').trim(),C2=css.getPropertyValue('--s2').trim(),C3=css.getPropertyValue('--s3').trim(),SURF=getComputedStyle(document.body).getPropertyValue('--surface').trim(),MUT=getComputedStyle(document.body).getPropertyValue('--muted').trim();
+
+  // Panel 1: line
+  var s=document.getElementById('w1'),L=40,R=420,T=12,B=244,x0=2004,x1=2024,y0=40,y1=100;
+  var X=function(v){return L+(v-x0)/(x1-x0)*(R-L)},Y=function(v){return B-(v-y0)/(y1-y0)*(B-T)};
+  [40,50,60,70,80,90,100].forEach(function(v){el(s,'line',{x1:L,x2:R,y1:Y(v),y2:Y(v),'class':'grid'});el(s,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},v+'%')});
+  [2005,2010,2015,2020].forEach(function(v){el(s,'text',{x:X(v),y:B+20,'text-anchor':'middle'},v)});
+  var lap=[[2008,71.21],[2010,73.40],[2012,60.95],[2014,67.05],[2016,54.94],[2018,54.00],[2021,57.51],[2023,50.52]];
+  var oth=[["CEDOP",2005,90.44],["EDSA",2007,74.11],["EDSA",2017,57.57]];
+  el(s,'polyline',{points:lap.map(function(p){return X(p[0])+','+Y(p[1])}).join(' '),fill:'none',stroke:C1,'stroke-width':2,'stroke-linejoin':'round'});
+  oth.forEach(function(p){var c=el(s,'circle',{cx:X(p[1]),cy:Y(p[2]),r:5,fill:SURF,stroke:MUT,'stroke-width':2});var h=el(s,'circle',{cx:X(p[1]),cy:Y(p[2]),r:12,'class':'hit'});bind(h,'<b>'+p[0]+' '+p[1]+'</b><div class="r"><span>Identify as white</span>'+p[2].toFixed(1)+'%</div>')});
+  lap.forEach(function(p){el(s,'circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:C1,stroke:SURF,'stroke-width':2});var h=el(s,'circle',{cx:X(p[0]),cy:Y(p[1]),r:12,'class':'hit'});bind(h,'<b>LAPOP '+(p[0]===2016?'2016/17':p[0]===2018?'2018/19':p[0])+'</b><div class="r"><span>Identify as white</span>'+p[1].toFixed(1)+'%</div>')});
+  el(s,'text',{x:X(2010),y:Y(73.4)-12,'text-anchor':'middle','class':'lab'},'73.4%');
+  el(s,'text',{x:X(2023),y:Y(50.52)+20,'text-anchor':'middle','class':'lab'},'50.5%');
+  el(s,'text',{x:X(2005)+10,y:Y(90.44)+4,'class':''},'CEDOP 2005');
+
+  // Panel 2: slope
+  var t=document.getElementById('w2'),xa=100,xb=280,Yb=function(v){return 244-(v/100)*(244-12)};
+  [0,25,50,75,100].forEach(function(v){el(t,'line',{x1:40,x2:420,y1:Yb(v),y2:Yb(v),'class':'grid'});el(t,'text',{x:32,y:Yb(v)+4,'text-anchor':'end'},v+'%')});
+  el(t,'text',{x:xa,y:264,'text-anchor':'middle'},'2010');el(t,'text',{x:xb,y:264,'text-anchor':'middle'},'2023');
+  var g=[["Light",81.4,63.8,C1,857,947],["Medium",63.3,23.3,C2,441,416],["Dark",37.3,17.5,C3,59,57]];
+  g.forEach(function(r){
+    el(t,'line',{x1:xa,y1:Yb(r[1]),x2:xb,y2:Yb(r[2]),stroke:r[3],'stroke-width':2.5,'stroke-linecap':'round'});
+    [[xa,r[1]],[xb,r[2]]].forEach(function(p){el(t,'circle',{cx:p[0],cy:Yb(p[1]),r:5,fill:r[3],stroke:SURF,'stroke-width':2})});
+    el(t,'text',{x:xa-12,y:Yb(r[1])+4,'text-anchor':'end','class':'lab'},r[1].toFixed(0)+'%');
+    el(t,'text',{x:xb+12,y:Yb(r[2])+4+(r[0]==='Medium'?-5:r[0]==='Dark'?7:0),'class':'lab'},r[2].toFixed(0)+'%  '+r[0]+' ('+(r[2]-r[1]).toFixed(0)+' pts)');
+    var h=el(t,'line',{x1:xa,y1:Yb(r[1]),x2:xb,y2:Yb(r[2]),stroke:'transparent','stroke-width':18});
+    bind(h,'<b>'+r[0]+' skin tone</b><div class="r"><span>2010</span>'+r[1].toFixed(1)+'% (n = '+r[4]+')</div><div class="r"><span>2023</span>'+r[2].toFixed(1)+'% (n = '+r[5]+')</div><div class="r"><span>Change</span>'+(r[2]-r[1]).toFixed(1)+' pts</div>');
+  });
+
+  // FAccT dot rows
+  var defs=["Direct migration background","Direct or indirect migration background","Nationality","First or second citizenship","Migration sample"];
+  var rows=[["High income",0.78,[0.716,0.740,0.698,0.718,0.746]],["Unemployed",0.839,[0.734,0.755,0.694,0.723,0.732]],["Private insurance",0.724,[0.641,0.668,0.600,0.656,0.672]],["Loan payoff",0.582,[0.540,0.552,0.524,0.533,0.500]]];
+  var lo=0.45,hi=0.9,P=function(v){return ((v-lo)/(hi-lo)*100)+'%'},fr=document.getElementById('fr');
+  rows.forEach(function(r){
+    var mn=Math.min.apply(null,r[2]),mx=Math.max.apply(null,r[2]),row=document.createElement('div');row.className='fr-row';
+    var gr='';[0.5,0.6,0.7,0.8,0.9].forEach(function(v){gr+='<span class="fr-grid" style="left:'+P(v)+'"></span>'});
+    row.innerHTML='<span class="fr-name">'+r[0]+'</span><span class="fr-track">'+gr+'<span class="fr-chance" style="left:'+P(0.5)+'"></span><span class="fr-range" style="left:'+P(mn)+';width:calc('+P(mx)+' - '+P(mn)+')"></span></span>';
+    var tr=row.querySelector('.fr-track');
+    r[2].forEach(function(v,i){var d=document.createElement('span');d.className='fr-dot m';d.style.left=P(v);tr.appendChild(d);bind(d,'<b>'+r[0]+' model</b><div class="r"><span>Minority defined by</span></div><div>'+defs[i]+'</div><div class="r"><span>Balanced accuracy</span>'+v.toFixed(3)+'</div><div class="r"><span>Gap to whole population</span>'+(v-r[1]).toFixed(3)+'</div>')});
+    var o=document.createElement('span');o.className='fr-dot o';o.style.left=P(r[1]);tr.appendChild(o);bind(o,'<b>'+r[0]+' model</b><div class="r"><span>Whole population</span>'+r[1].toFixed(3)+'</div>');
+    var gp=document.createElement('span');gp.className='fr-gap';gp.style.left=P(r[1]);gp.textContent='range '+mn.toFixed(2)+' to '+mx.toFixed(2);tr.appendChild(gp);
+    fr.appendChild(row);
+  });
+  var ax=document.createElement('div');ax.className='fr-ax';var tk='';[0.5,0.6,0.7,0.8,0.9].forEach(function(v){tk+='<span style="left:'+P(v)+'">'+v.toFixed(1)+'</span>'});
+  ax.innerHTML='<span></span><span class="fr-ticks">'+tk+'</span>';fr.appendChild(ax);
+})();
+</script>
+</body>
+</html>
