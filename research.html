@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Current research · Sofia Jaime</title>
+<meta name="description" content="Machine culture at work: when people work alongside AI, does organizational culture converge on the model? Current research by Sofia Jaime.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.sofiajaime.com/research.html">
+<meta property="og:title" content="Machine culture at work · Sofia Jaime">
+<meta property="og:description" content="When people work alongside AI, does organizational culture converge on the model?">
+<meta property="og:image" content="https://www.sofiajaime.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0B0D12;--surface:#12151C;--raise:#181C25;--ink:#EDEFF4;--muted:#9AA0AD;--line:#242834;--accent:#8EA0FF;--accent-soft:#1B2140;--sans:"Geist","Inter","Helvetica Neue",Arial,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.05}
+p{margin:0}
+.label{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-weight:600;font-size:1rem;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.mono-mark{width:22px;height:22px;border-radius:6px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:.72rem;font-weight:700;letter-spacing:0}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;align-items:center}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.92rem}
+nav ul a:hover,nav ul a[aria-current]{color:var(--ink)}
+nav ul a.pillbtn{color:var(--bg);background:var(--ink);padding:8px 14px;border-radius:999px;font-weight:500}
+@media (max-width:760px){nav ul li:not(.keep){display:none}}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto 40%;height:620px;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 22%,transparent),transparent);pointer-events:none}
+.hero .wrap{position:relative;padding-block:88px 80px}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem);margin-top:20px;letter-spacing:-.05em;line-height:1}
+.hero h1 span{color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:38em;margin-top:26px;line-height:1.55}
+section{padding-block:96px 0}
+.head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:40px}
+.head h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.head p{color:var(--muted);font-size:1.08rem;max-width:38em;margin-top:16px}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.card h3{font-size:1.15rem;letter-spacing:-.015em;line-height:1.3;margin-top:12px}
+.card p{color:var(--muted);margin-top:10px;font-size:.97rem}
+.num{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.figure{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.figure svg{display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+.figure figcaption{color:var(--muted);font-size:.9rem;margin-top:18px;max-width:52em}
+.status{display:inline-block;font-size:.78rem;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.study h3{font-size:1.4rem;letter-spacing:-.03em;margin-top:14px}
+.study p{margin-top:12px;max-width:46em}
+.study p.m{color:var(--muted)}
+.back{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:500;text-decoration:none;font-size:.95rem;border:1px solid var(--line);color:var(--ink)}
+.back:hover{border-color:var(--muted)}
+footer{margin-top:112px;border-top:1px solid var(--line)}
+footer .wrap{padding-block:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+@media (max-width:900px){.head{grid-template-columns:1fr;gap:12px}.qs{grid-template-columns:1fr}section{padding-block:72px 0}.hero .wrap{padding-block:64px 56px}.figure,.card{padding:20px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mono-mark" aria-hidden="true">SJ</span>Sofia Jaime</a>
+    <ul>
+      <li><a href="research.html" aria-current="page">Current research</a></li>
+      <li><a href="index.html#methods">Methods</a></li>
+      <li><a href="index.html#work">Selected work</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#publications">Publications</a></li>
+      <li class="keep"><a class="pillbtn" href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="label">Current research · Machine culture at work</span>
+    <h1>When people work alongside AI, does organizational culture <span>converge on the model?</span></h1>
+    <p class="lede">Culture has always passed from person to person: mentors teach, peers imitate, leaders set the example. As AI models become everyday advisors and agents, they join that chain. My current research asks what that does to organizations, and to whose judgment counts inside them.</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">The question</span>
+      <div>
+        <h2>Shared models could make each person better while everyone starts to sound the same.</h2>
+        <p>Culture spreads through imitation (Tarde 1890), and organizations work because people think differently and catch each other's mistakes (Durkheim 1893). When everyone imitates the same model, the differences that make groups accurate and innovative may start to disappear. I study this through three questions.</p>
+      </div>
+    </div>
+    <div class="qs">
+      <div class="card"><span class="num">01 · Convergence</span><h3>When everyone consults the same models, do people's judgments become more alike?</h3><p>And does the organization lose the diversity of views that makes groups accurate?</p></div>
+      <div class="card"><span class="num">02 · Authority</span><h3>When a person and a model disagree, who changes their mind to match the model?</h3><p>Whether deference depends on seniority, role or background, and who keeps the authority of an expert.</p></div>
+      <div class="card"><span class="num">03 · Transmission</span><h3>Do newcomers end up with norms closer to the model's than to their colleagues'?</h3><p>Whose culture new members inherit when part of their learning comes from models.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">First study</span>
+      <div class="study">
+        <span class="status">In preparation · pilot planned for early 2027</span>
+        <h3>The Imitation Game: Shared AI Advice and the Wisdom of Crowds</h3>
+        <p>A two-group experiment. Participants answer questions that have a known answer, consult an AI, and answer again. In one group the AI gives everyone the same number; in the other it only offers things to consider. The study measures how much people converge on the model, and whether each person becomes more accurate while the group as a whole becomes less so.</p>
+        <p class="m">It asks whether shared AI pushes organizations from solidarity based on difference toward solidarity based on sameness, and which ways of introducing AI, such as forming your own view before consulting a model, let people keep building their own judgment.</p>
+      </div>
+    </div>
+
+    <figure class="figure">
+      <svg viewBox="0 0 760 530" role="img" aria-label="Study flow: both groups answer alone first; only the AI reply differs" font-family="Geist, Inter, Helvetica Neue, Arial, sans-serif" font-size="13">
+        <text x="24" y="32" font-size="15" font-weight="600" fill="#EDEFF4">Both groups answer alone first; only the AI reply differs</text>
+        <text x="184" y="70" text-anchor="middle" font-size="14" font-weight="600" fill="#EDEFF4">Control group</text>
+        <text x="576" y="70" text-anchor="middle" font-size="14" font-weight="600" fill="#EDEFF4">Treatment group</text>
+        <line x1="24" x2="736" y1="86" y2="86" stroke="#3A3F4D" stroke-width="1.25"/>
+        <line x1="24" x2="736" y1="486" y2="486" stroke="#3A3F4D" stroke-width="1.25"/>
+        <path d="M380 86V94M380 118V128M380 164V172M380 200V220M380 244V354M380 378V386M380 420V486" fill="none" stroke="#3A3F4D" stroke-width="1" stroke-dasharray="2 4"/>
+        <circle cx="380" cy="106" r="12" fill="none" stroke="#3A3F4D" stroke-width="1.25"/>
+        <text x="380" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="#EDEFF4">1</text>
+        <rect x="160" y="128" width="440" height="36" rx="8" fill="#181C25" stroke="#3A3F4D"/>
+        <text x="380" y="151" text-anchor="middle" font-weight="600" fill="#EDEFF4">What percentage of US workers belong to a union?</text>
+        <rect x="290" y="172" width="180" height="28" rx="8" fill="#199e70" fill-opacity=".14" stroke="#199e70" stroke-width="1.25"/>
+        <text x="380" y="190" text-anchor="middle" fill="#EDEFF4">Participant: 12%</text>
+        <circle cx="380" cy="232" r="12" fill="none" stroke="#3A3F4D" stroke-width="1.25"/>
+        <text x="380" y="236" text-anchor="middle" font-size="12" font-weight="600" fill="#EDEFF4">2</text>
+        <rect x="24" y="216" width="320" height="46" rx="8" fill="#181C25" stroke="#3A3F4D"/>
+        <text x="184" y="235" text-anchor="middle" font-size="11.5" fill="#EDEFF4">Instructions: Ask the AI the same question</text>
+        <text x="184" y="251" text-anchor="middle" font-size="11.5" fill="#EDEFF4">and copy its reply.</text>
+        <rect x="416" y="216" width="320" height="46" rx="8" fill="#181C25" stroke="#3A3F4D"/>
+        <text x="576" y="235" text-anchor="middle" font-size="11.5" fill="#EDEFF4">Instructions: Ask the AI the same question</text>
+        <text x="576" y="251" text-anchor="middle" font-size="11.5" fill="#EDEFF4">and copy its reply.</text>
+        <rect x="24" y="274" width="320" height="68" rx="8" fill="#3987e5" fill-opacity=".14" stroke="#3987e5" stroke-width="1.25"/>
+        <text x="184" y="302" text-anchor="middle" fill="#EDEFF4">AI: About 15% of US workers</text>
+        <text x="184" y="320" text-anchor="middle" fill="#EDEFF4">belong to a union.</text>
+        <rect x="416" y="274" width="320" height="68" rx="8" fill="#d95926" fill-opacity=".14" stroke="#d95926" stroke-width="1.25"/>
+        <text x="576" y="296" text-anchor="middle" fill="#EDEFF4">AI: Consider the gap between public</text>
+        <text x="576" y="312" text-anchor="middle" fill="#EDEFF4">and private sector, and the decline</text>
+        <text x="576" y="328" text-anchor="middle" fill="#EDEFF4">since the 1980s. What is your estimate?</text>
+        <circle cx="380" cy="366" r="12" fill="none" stroke="#3A3F4D" stroke-width="1.25"/>
+        <text x="380" y="370" text-anchor="middle" font-size="12" font-weight="600" fill="#EDEFF4">3</text>
+        <rect x="200" y="386" width="360" height="34" rx="8" fill="#181C25" stroke="#3A3F4D"/>
+        <text x="380" y="407" text-anchor="middle" fill="#EDEFF4">Instructions: Give your final estimate.</text>
+        <rect x="94" y="436" width="180" height="28" rx="8" fill="#199e70" fill-opacity=".14" stroke="#199e70" stroke-width="1.25"/>
+        <text x="184" y="454" text-anchor="middle" fill="#EDEFF4">Participant: 14%</text>
+        <rect x="486" y="436" width="180" height="28" rx="8" fill="#199e70" fill-opacity=".14" stroke="#199e70" stroke-width="1.25"/>
+        <text x="576" y="454" text-anchor="middle" fill="#EDEFF4">Participant: 11%</text>
+        <text x="24" y="512" font-size="11.5" fill="#9AA0AD">True answer about 10%. Everyone in the control group sees the same 15%; the treatment group sees no number.</text>
+      </svg>
+      <figcaption>Figure 1. Study flow for one question. Both groups give their own estimate, check with an AI and give a final estimate; the only difference is whether the AI replies with a number (control) or only with factors to consider (treatment). Each participant answers several such questions.</figcaption>
+    </figure>
+
+    <p style="margin-top:40px"><a class="back" href="index.html"><span aria-hidden="true">←</span> Back to the main page</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Sofia Jaime</span><a href="mailto:sofiajaime.94@gmail.com">sofiajaime.94@gmail.com</a></div>
+</footer>
+</body>
+</html>
